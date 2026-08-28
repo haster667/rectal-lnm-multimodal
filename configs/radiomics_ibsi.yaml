@@ -1,0 +1,22 @@
+# PyRadiomics parameter file (IBSI-compliant)
+# Original image only = 107 features
+# (shape 14 + firstorder 18 + glcm 24 + glrlm 16 + glszm 16 + gldm 14 + ngtdm 5)
+imageType:
+  Original: {}
+
+featureClass:
+  firstorder:
+  shape:
+  glcm:
+  glrlm:
+  glszm:
+  gldm:
+  ngtdm:
+
+setting:
+  binWidth: 25                      # IBSI fixed bin width
+  resampledPixelSpacing: [1, 1, 1]  # isotropic 1mm resampling
+  interpolator: sitkBSpline
+  label: 1                          # mask label value
+  correctMask: true                 # auto-correct minor mask/image geometry mismatch
+  normalize: false                  # windowing handled by our own pipeline

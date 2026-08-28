@@ -1,0 +1,25 @@
+# ============================================================
+# Preprocessing configuration (Methods section of the manuscript)
+# ============================================================
+
+ct_window:
+  width: 200          # window width
+  level: -25          # window level
+  hu_min: -125        # = level - width/2
+  hu_max: 75          # = level + width/2
+  # pipeline: clip HU to [hu_min, hu_max] -> linear map to [0, 1]
+  # Scans available only as integer-encoded 8-bit grayscale (stored with a
+  # -1024 offset) are rescaled by (v + 1024) / 255 instead of windowing
+  # (detected and handled automatically by the preprocessing scripts).
+
+roi:
+  size_2d: [224, 224]        # in-plane size of 2D / triplanar ROIs
+  size_3d: [96, 96, 96]      # 3D volume size
+  # 2D:        axial slice with the largest tumor cross-section,
+  #            mask bbox + 20% margin, resize to 224x224.
+  # triplanar: 1 mm isotropic resampling, then the largest-cross-section
+  #            slice along each of the three axes (axial/coronal/sagittal),
+  #            per-plane mask bbox + 20% margin, resize to 224x224.
+  # 3D:        1 mm isotropic resampling, whole-volume z-score
+  #            normalization, tumor bbox + 5-voxel margin, center
+  #            crop/zero-pad to 96x96x96.

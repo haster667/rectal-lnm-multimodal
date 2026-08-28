@@ -1,0 +1,50 @@
+# ============================================================
+# Training configuration (Methods section of the manuscript)
+# The per-branch recipes below are the exact final recipes; the training
+# scripts carry the same values as code constants (the scripts are the
+# authoritative source). This file documents them and provides shared knobs
+# (num_workers / amp) that the scripts read at runtime.
+# ============================================================
+
+seed: 42
+
+common:
+  num_workers: 4            # DataLoader worker processes
+  amp: true                 # automatic mixed precision where the branch uses it
+
+# ---- 3D CNN (3D ResNet-50, from scratch) ----
+cnn3d:
+  optimizer: "Adam"         # lr 1e-3, weight_decay 1e-5
+  epochs: 150
+  batch_size: 8             # auto-halved on OOM (min 2 for BatchNorm)
+  dropout: 0.5
+  ema_decay: 0.999          # validation/model-selection on EMA weights
+  scheduler: "ReduceLROnPlateau"   # mode=max, patience=10, factor=0.5, monitors val AUC
+  early_stopping_patience: 40
+  amp: false                # full fp32, no gradient clipping
+
+# ---- 2D CNN and triplanar CNN (ResNet-18, ImageNet pretrained) ----
+cnn2d:
+  optimizer: "AdamW"        # lr 1e-3, weight_decay 1e-4
+  epochs: 60
+  batch_size: 32
+  dropout: 0.5
+  scheduler: "CosineAnnealingLR"   # T_max = epochs
+  early_stopping_patience: 15
+  grad_clip: 5.0
+  amp: true
+
+# ---- Radiomics MLP / Clinical MLP (CPU) ----
+mlp:
+  optimizer: "Adam"         # lr 1e-3, weight_decay 1e-4
+  epochs: 300               # upper bound; early stopping triggers far earlier
+  batch_size: 32
+  hidden: [64, 32]
+  dropout: 0.3
+  early_stopping_patience: 30
+  feature_selection: "LASSO (LogisticRegressionCV, L1/saga, 25 Cs in logspace(-3,1), inner 5-fold CV, roc_auc scoring), per fold, on standardized fold-training data only"
+
+# ---- Cohort split (final cohort) ----
+split:
+  n_total: 958              # 489 train (5-fold CV) / 203 internal test / 266 external test
+  cv_folds: 5

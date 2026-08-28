@@ -1,0 +1,16 @@
+# Core dependencies of the release package.
+# The study environment used the versions pinned below where given; newer
+# compatible versions are expected to work as well.
+numpy==1.26.4
+pandas==2.3.3
+scipy==1.13.1
+scikit-learn==1.6.1
+scikit-image==0.24.0
+torch>=2.0          # study env: 2.5.1 (CUDA 12.1 build)
+torchvision>=0.15   # study env: 0.20.1 (CUDA 12.1 build)
+PyYAML>=6.0
+SimpleITK>=2.3      # preprocessing / feature extraction only
+nibabel>=5.0        # optional, nii.gz handling
+pyradiomics==3.1.0  # feature extraction only (not needed to train on the released tables)
+openpyxl>=3.1       # xlsx output of the fusion summary
+matplotlib>=3.8     # ROC figure in fusion_champions.py

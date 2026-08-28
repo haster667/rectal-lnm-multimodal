@@ -1,0 +1,32 @@
+# ============================================================
+# Path configuration TEMPLATE -- copy to "paths.yaml" and edit if your layout
+# differs from the defaults. All paths are interpreted relative to the
+# repository root unless they are absolute. Every script also accepts
+# command-line overrides; CLI arguments take precedence over this file.
+# ============================================================
+
+# repository root (relative to this config file)
+project_root: ".."
+
+# ---- raw inputs (only needed to re-run preprocessing / feature extraction
+#      on your own data; the released feature tables and ROI arrays already
+#      cover the study cohort) ----
+raw:
+  images: "data/raw/images"        # CT volumes (nii.gz)
+  masks: "data/raw/masks"          # tumor segmentation masks (nii.gz)
+  clinical: "data/raw/clinical"    # clinical table (xlsx), only for re-derivation
+
+# ---- processed data ----
+processed:
+  roi_3d: "roi_arrays/roi_3d"              # 3D volumes (1x96x96x96) .npy
+  roi_2d: "roi_arrays/roi_2d"              # 2D slices (1x224x224) .npy
+  roi_triplanar: "roi_arrays/roi_triplanar"  # triplanar (3x224x224) .npy
+  splits: "data/splits.csv"                # cohort / fold / label table
+  clinical_features: "data/clinical_features.csv"
+  radiomics_features: "data/radiomics_features.csv"
+
+# ---- outputs ----
+output:
+  checkpoints: "results/checkpoints"   # model weights
+  results: "results"                   # numeric results
+  logs: "results/logs"                 # training logs
